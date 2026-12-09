@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/personajes/ficha_personaje.gd" id="1_ficha"]
+
+[resource]
+script = ExtResource("1_ficha")
+nombre = "Chapulín"
+complexion = 0
+estatura = 0
+cabello = 2
+mascara = 3
+ropa_superior = 2
+capa = 0
+pantalon = 2
+botas = 2
+color_principal = Color(0.18, 0.62, 0.22, 1)
+color_secundario = Color(0.95, 0.72, 0.12, 1)
+color_claro = Color(0.94, 0.93, 0.9, 1)
+color_detalle = Color(0.07, 0.07, 0.09, 1)
+color_piel = Color(0.8, 0.56, 0.4, 1)
+color_cabello = Color(0.7, 0.25, 0.08, 1)

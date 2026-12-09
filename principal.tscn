@@ -10,6 +10,8 @@
 [ext_resource type="Resource" path="res://golpes/punetazo.tres" id="8_punetazo"]
 [ext_resource type="Resource" path="res://golpes/patada.tres" id="9_patada"]
 [ext_resource type="Script" path="res://scripts/golpe.gd" id="10_golpe"]
+[ext_resource type="Resource" path="res://personajes/buho.tres" id="11_buho"]
+[ext_resource type="Resource" path="res://personajes/sombra.tres" id="12_sombra"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fcegr"]
 resource_name = "rojoObscuro"
@@ -540,10 +542,10 @@ size = 17.0
 script = ExtResource("1_tablero")
 
 [node name="Jugador" parent="." unique_id=830503590 instance=ExtResource("2_personaje")]
+ficha = ExtResource("11_buho")
 
 [node name="Npc" parent="." unique_id=1613958334 instance=ExtResource("2_personaje")]
-nombre = "Rival"
-color = Color(0.6, 0.35, 0.95, 1)
+ficha = ExtResource("12_sombra")
 celda_inicial = Vector2i(3, 1)
 
 [node name="HUD" parent="." unique_id=1205266170 instance=ExtResource("3_hud")]

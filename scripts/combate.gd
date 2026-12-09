@@ -1,11 +1,14 @@
 extends Node
 ## Combate en tiempo real: reloj de la partida, límites del ring, separación
 ## entre luchadores y resolución de golpes (alcance, cubrirse, Impacto y empuje).
+## Usa los luchadores elegidos en el menú (autoload Seleccion); Esc o el botón
+## Atrás de Android vuelven al menú.
 
 const Tablero = preload("res://scripts/tablero.gd")
 const Personaje = preload("res://scripts/personaje.gd")
 const Hud = preload("res://scripts/hud.gd")
 const Golpe = preload("res://scripts/golpe.gd")
+const ESCENA_MENU := "res://escenas/menu_seleccion.tscn"
 
 @export var tablero: Tablero
 @export var jugador: Personaje
@@ -35,6 +38,14 @@ var tiempo_partida := 0.0
 
 
 func _ready() -> void:
+	# El botón Atrás de Android vuelve al menú en vez de cerrar el juego.
+	get_tree().quit_on_go_back = false
+	if Seleccion.jugador:
+		jugador.aplicar_ficha(Seleccion.jugador)
+	if Seleccion.rival:
+		npc.aplicar_ficha(Seleccion.rival)
+	jugador.objetivo = npc
+	npc.objetivo = jugador
 	for luchador in [jugador, npc]:
 		luchador.global_position = tablero.celda_a_mundo(luchador.celda_inicial)
 		luchador.golpe_lanzado.connect(_on_golpe_lanzado.bind(luchador))
@@ -50,17 +61,30 @@ func _process(delta: float) -> void:
 		luchador.global_position = limitar_al_ring(luchador.global_position, luchador.radio)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		volver_al_menu()
+
+
+func volver_al_menu() -> void:
+	get_tree().change_scene_to_file.call_deferred(ESCENA_MENU)
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
-	if not teclas_debug or not event.is_pressed():
+	if not event.is_pressed():
 		return
-	match (event as InputEventKey).keycode:
-		KEY_1:
-			jugador.cambiar_impacto(25.0)
-		KEY_2:
-			npc.cambiar_impacto(25.0)
-		KEY_0:
-			jugador.cambiar_impacto(-jugador.impacto)
-			npc.cambiar_impacto(-npc.impacto)
+	var tecla := (event as InputEventKey).keycode
+	if tecla == KEY_ESCAPE:
+		volver_al_menu()
+	elif teclas_debug:
+		match tecla:
+			KEY_1:
+				jugador.cambiar_impacto(25.0)
+			KEY_2:
+				npc.cambiar_impacto(25.0)
+			KEY_0:
+				jugador.cambiar_impacto(-jugador.impacto)
+				npc.cambiar_impacto(-npc.impacto)
 
 
 func rival_de(luchador: Personaje) -> Personaje:

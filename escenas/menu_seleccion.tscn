@@ -1,0 +1,218 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu_seleccion.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://ui/tema.tres" id="2_tema"]
+[ext_resource type="Script" path="res://scripts/personajes/modelo_personaje.gd" id="3_modelo"]
+
+[sub_resource type="Gradient" id="Gradient_fondo"]
+colors = PackedColorArray(0.17, 0.11, 0.28, 1, 0.04, 0.03, 0.08, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fondo"]
+gradient = SubResource("Gradient_fondo")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+top_radius = 0.62
+bottom_radius = 0.62
+height = 0.04
+radial_segments = 48
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_base"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.14)
+
+[node name="MenuSeleccion" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_tema")
+script = ExtResource("1_menu")
+
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_fondo")
+expand_mode = 1
+
+[node name="Margen" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 32
+
+[node name="Columna" type="VBoxContainer" parent="Margen"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Titulo" type="Label" parent="Margen/Columna"]
+layout_mode = 2
+theme_type_variation = &"Titulo"
+theme_override_font_sizes/font_size = 42
+text = "Elige tu luchador"
+horizontal_alignment = 1
+
+[node name="Vista" type="SubViewportContainer" parent="Margen/Columna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+size_flags_vertical = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Margen/Columna/Vista"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+size = Vector2i(664, 640)
+render_target_update_mode = 4
+
+[node name="Camara" type="Camera3D" parent="Margen/Columna/Vista/SubViewport"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.99892, -0.04648, 0, 0.04648, 0.99892, 0, 1.15, 4.4)
+fov = 30.0
+
+[node name="Base" type="MeshInstance3D" parent="Margen/Columna/Vista/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.021, 0)
+mesh = SubResource("CylinderMesh_base")
+surface_material_override/0 = SubResource("StandardMaterial3D_base")
+
+[node name="Giro" type="Node3D" parent="Margen/Columna/Vista/SubViewport"]
+unique_name_in_owner = true
+
+[node name="Modelo" type="Node3D" parent="Margen/Columna/Vista/SubViewport/Giro"]
+unique_name_in_owner = true
+script = ExtResource("3_modelo")
+grosor_contorno = 5.0
+
+[node name="Carrusel" type="HBoxContainer" parent="Margen/Columna"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Anterior" type="Button" parent="Margen/Columna/Carrusel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+theme_type_variation = &"BotonFlecha"
+text = "‹"
+
+[node name="Info" type="VBoxContainer" parent="Margen/Columna/Carrusel"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Nombre" type="Label" parent="Margen/Columna/Carrusel/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Titulo"
+theme_override_font_sizes/font_size = 36
+text = "Búho"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Detalle" type="Label" parent="Margen/Columna/Carrusel/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Tenue"
+theme_override_font_sizes/font_size = 20
+text = "Normal · Mediano"
+horizontal_alignment = 1
+
+[node name="Siguiente" type="Button" parent="Margen/Columna/Carrusel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+theme_type_variation = &"BotonFlecha"
+text = "›"
+
+[node name="Editor" type="VBoxContainer" parent="Margen/Columna"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NombreEdit" type="LineEdit" parent="Margen/Columna/Editor"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"CampoMenu"
+placeholder_text = "Nombre del luchador"
+alignment = 1
+max_length = 18
+
+[node name="Pestanas" type="HBoxContainer" parent="Margen/Columna/Editor"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Filas" type="VBoxContainer" parent="Margen/Columna/Editor"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Personalizar" type="Button" parent="Margen/Columna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_type_variation = &"BotonMenu"
+toggle_mode = true
+text = "Personalizar"
+
+[node name="FilaRival" type="HBoxContainer" parent="Margen/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Etiqueta" type="Label" parent="Margen/Columna/FilaRival"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Rival"
+
+[node name="RivalAnterior" type="Button" parent="Margen/Columna/FilaRival"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(68, 64)
+layout_mode = 2
+theme_type_variation = &"BotonFlecha"
+text = "‹"
+
+[node name="Rival" type="Label" parent="Margen/Columna/FilaRival"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Titulo"
+theme_override_font_sizes/font_size = 26
+text = "Toro Rojo"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="RivalSiguiente" type="Button" parent="Margen/Columna/FilaRival"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(68, 64)
+layout_mode = 2
+theme_type_variation = &"BotonFlecha"
+text = "›"
+
+[node name="Pelear" type="Button" parent="Margen/Columna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_type_variation = &"BotonPrincipal"
+text = "¡A pelear!"

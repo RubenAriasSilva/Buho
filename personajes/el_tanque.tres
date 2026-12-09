@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/personajes/ficha_personaje.gd" id="1_ficha"]
+
+[resource]
+script = ExtResource("1_ficha")
+nombre = "El Tanque"
+complexion = 3
+estatura = 0
+cabello = 0
+mascara = 0
+ropa_superior = 1
+capa = 0
+pantalon = 1
+botas = 1
+color_principal = Color(0.12, 0.3, 0.8, 1)
+color_secundario = Color(0.95, 0.48, 0.1, 1)
+color_claro = Color(0.94, 0.93, 0.9, 1)
+color_detalle = Color(0.07, 0.07, 0.09, 1)
+color_piel = Color(0.92, 0.7, 0.55, 1)
+color_cabello = Color(0.2, 0.12, 0.07, 1)

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/personajes/ficha_personaje.gd" id="1_ficha"]
+
+[resource]
+script = ExtResource("1_ficha")
+nombre = "Búho"
+complexion = 1
+estatura = 1
+cabello = 0
+mascara = 2
+ropa_superior = 0
+capa = 2
+pantalon = 0
+botas = 0
+color_principal = Color(0.42, 0.27, 0.13, 1)
+color_secundario = Color(0.95, 0.72, 0.12, 1)
+color_claro = Color(0.96, 0.9, 0.76, 1)
+color_detalle = Color(0.1, 0.07, 0.05, 1)
+color_piel = Color(0.8, 0.56, 0.4, 1)
+color_cabello = Color(0.2, 0.12, 0.07, 1)

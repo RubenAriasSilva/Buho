@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="proyecto-buho"
-run/main_scene="uid://bjhc4mbyf2wxe"
+run/main_scene="res://escenas/menu_seleccion.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 AjusteVentana="*res://scripts/ajuste_ventana.gd"
+Seleccion="*res://scripts/seleccion.gd"
 
 [display]
 

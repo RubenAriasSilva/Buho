@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/personajes/ficha_personaje.gd" id="1_ficha"]
+
+[resource]
+script = ExtResource("1_ficha")
+nombre = "Relámpago"
+complexion = 1
+estatura = 1
+cabello = 3
+mascara = 0
+ropa_superior = 2
+capa = 0
+pantalon = 1
+botas = 0
+color_principal = Color(0.95, 0.72, 0.12, 1)
+color_secundario = Color(0.12, 0.3, 0.8, 1)
+color_claro = Color(0.94, 0.93, 0.9, 1)
+color_detalle = Color(0.07, 0.07, 0.09, 1)
+color_piel = Color(0.55, 0.35, 0.22, 1)
+color_cabello = Color(0.06, 0.05, 0.05, 1)
